@@ -28,7 +28,7 @@ Dos productos de PDCAhub son la [calculadora de capacidad Cp/Cpk](https://www.pd
 
 ### Prueba un gráfico de control
 
-[Descarga el ejemplo de SPC](https://github.com/ingibanezcarrasco/ingibanezcarrasco/raw/refs/heads/main/examples/spc.html) y abre `spc.html` en tu navegador. Si ves el código, guarda la página como archivo HTML. Mueve el diámetro de la pieza 25 y observa cuándo rebasa los límites calculados con las 24 anteriores.
+[Descarga el ZIP del perfil](https://github.com/ingibanezcarrasco/ingibanezcarrasco/archive/refs/heads/main.zip), descomprímelo y abre `examples/spc.html` en tu navegador. Mueve el diámetro de la pieza 25 y observa cuándo rebasa los límites calculados con las 24 anteriores.
 
 Funciona sin conexión, en español e inglés, con mediciones simuladas. [Ver código](examples/spc.html) · [Método de cálculo del NIST](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm)
 

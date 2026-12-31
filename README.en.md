@@ -28,7 +28,7 @@ My PDCAhub products include a [Cp/Cpk process capability calculator](https://www
 
 ### Try a control chart
 
-[Download the SPC example](https://github.com/ingibanezcarrasco/ingibanezcarrasco/raw/refs/heads/main/examples/spc.html) and open `spc.html` in a browser. If you see the source, save the page as an HTML file. Adjust the diameter of part 25 and see when it crosses the limits calculated from the previous 24 parts.
+[Download the profile ZIP](https://github.com/ingibanezcarrasco/ingibanezcarrasco/archive/refs/heads/main.zip), unzip it and open `examples/spc.html` in your browser. Adjust the diameter of part 25 and see when it crosses the limits calculated from the previous 24 parts.
 
 The example runs offline in English and Spanish using simulated measurements. [View source](examples/spc.html) · [NIST calculation method](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm)
 
