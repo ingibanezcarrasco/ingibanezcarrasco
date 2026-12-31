@@ -26,6 +26,12 @@ My PDCAhub products include a [Cp/Cpk process capability calculator](https://www
 | Auditing | I audit processes using VDA 6.3 and follow up on ISO 9001 and IATF 16949 findings. |
 | Automation | I integrate sensors, computer vision and dashboards to detect changes on the production line. |
 
+### Try a control chart
+
+[Download the SPC example](https://github.com/ingibanezcarrasco/ingibanezcarrasco/raw/refs/heads/main/examples/spc.html) and open `spc.html` in a browser. If you see the source, save the page as an HTML file. Adjust the diameter of part 25 and see when it crosses the limits calculated from the previous 24 parts.
+
+The example runs offline in English and Spanish using simulated measurements. [View source](examples/spc.html) · [NIST calculation method](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm)
+
 ## How I evaluate local AI
 
 Can an agent find the document it needs? I tested search on my knowledge base with **28 questions**. After BGE reranked the 30 candidate passages for each query, the right document came first **25 times, up from 21**. It appeared in the top three for all 28 questions.

@@ -26,6 +26,12 @@ Dos productos de PDCAhub son la [calculadora de capacidad Cp/Cpk](https://www.pd
 | Auditoría | Reviso procesos con VDA 6.3 y doy seguimiento a hallazgos de ISO 9001 e IATF 16949. |
 | Automatización | Integro sensores, visión artificial y tableros para detectar cambios en la línea de producción. |
 
+### Prueba un gráfico de control
+
+[Descarga el ejemplo de SPC](https://github.com/ingibanezcarrasco/ingibanezcarrasco/raw/refs/heads/main/examples/spc.html) y abre `spc.html` en tu navegador. Si ves el código, guarda la página como archivo HTML. Mueve el diámetro de la pieza 25 y observa cuándo rebasa los límites calculados con las 24 anteriores.
+
+Funciona sin conexión, en español e inglés, con mediciones simuladas. [Ver código](examples/spc.html) · [Método de cálculo del NIST](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm)
+
 ## Cómo evalúo la IA local
 
 Probé el buscador que usan mis agentes con **28 preguntas**. La búsqueda híbrida colocó la nota correcta en primer lugar **21 veces**. Al usar BGE para reordenar los 30 fragmentos de cada consulta, acertó **25 veces** y en los 28 casos la nota quedó entre las tres primeras.

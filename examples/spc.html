@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPC · Gráfico de individuales</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183447;background:#edf2f5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:28px 22px}header,section,.control,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{font-size:13px;font-weight:700;letter-spacing:.08em;color:#076858}h1{font-size:clamp(29px,5vw,44px);line-height:1.12;margin:24px 0 8px;letter-spacing:-.04em}
+p{margin:0 0 20px}article{background:white;border:1px solid #d9e3e9;border-radius:18px;padding:24px;box-shadow:0 9px 28px #1834470a}
+section{background:#102837;color:#bee0ed;border-radius:12px;padding:18px 22px;font-size:14px;font-weight:500}section strong{display:block;color:white;font-size:25px;font-variant-numeric:tabular-nums}
+button{border:1px solid #b4c5ce;background:white;color:#163950;padding:9px 14px;border-radius:10px;font:600 14px system-ui;cursor:pointer;min-height:44px}button:hover{background:#e2f5f0}
+svg{display:block;width:100%;margin:12px 0}text{font:13px system-ui;fill:#466373}.control{border-top:1px solid #dee7ed;padding-top:18px}
+input{display:block;accent-color:#067b69;width:100%;min-height:34px;margin:4px 0 0}label{flex:1;font-size:15px;font-weight:650}output{color:#076858;float:right}
+#status{margin:16px 0 0;font-size:15px;background:#e5f7f2;border-left:4px solid #097a66;border-radius:4px;padding:12px;color:#075c4c}
+#status.alarm{color:#872e14;background:#fff1e9;border-color:#c74715}details{font-size:14px;color:#395669;margin-top:16px}
+summary{cursor:pointer;font-weight:650}details p{margin:8px 0}a{color:#076858}footer{margin:16px 2px;font-size:13px}
+@media(max-width:580px){main{padding:16px 12px}article{padding:12px}section{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 4px;gap:2px;font-size:clamp(10px,3.1vw,13px)}section strong{font-size:clamp(13px,4.4vw,19px)}section strong span{display:block;font-size:12px;color:#bee0ed;font-weight:500}label{flex-basis:100%}header{letter-spacing:0}button{font-size:13px}text{font-size:12px}}
+</style>
+<main>
+<header><span id="kicker"></span><button id="language">English</button></header>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+<article>
+<section>
+<div><span id="low"></span><strong id="lcl"></strong></div>
+<div><span id="center"></span><strong id="mean"></strong></div>
+<div><span id="high"></span><strong id="ucl"></strong></div>
+</section>
+<svg id="chart" role="img" aria-labelledby="graphTitle graphDescription"></svg>
+<div class="control"><label for="slider"><span id="label"></span> <output id="value" for="slider"></output>
+<input id="slider" type="range" min="19910" max="20090" step="1" value="20062"></label><button id="reset"></button></div>
+<p id="status" role="status"></p>
+<details><summary id="summary"></summary><p id="method"></p><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm">NIST · Individuals Control Charts</a></details>
+</article>
+<footer><span id="note"></span><a href="https://github.com/ingibanezcarrasco">Iván Ibáñez Carrasco ↗</a></footer>
+</main>
+<script>
+const copy = {
+ es:{
+  language:'English',kicker:'SPC  /  DATOS SIMULADOS',heading:'Gráfico de individuales',
+  intro:'Observa el diámetro de un eje en milímetros. Mueve la última medición y comprueba cuándo aparece una señal de cambio en el proceso.',
+  low:'Límite inferior',center:'Media',high:'Límite superior',label:'Pieza 25',reset:'Probar con la media',
+  summary:'Cómo se calculan los límites',method:'Usamos las primeras 24 piezas como referencia fija. Calculamos el promedio de las 23 diferencias absolutas entre mediciones consecutivas y lo dividimos entre 1,128 para estimar la desviación estándar. Los límites quedan a tres desviaciones de la media. Este ejemplo solo evalúa la última pieza con la regla de un punto fuera de los límites. Para decidir si la pieza cumple se necesitan las especificaciones de diseño.',
+  note:'Ejemplo educativo · 25 mediciones ficticias',alarm:'Fuera de los límites de control. Investiga si cambió la herramienta, el ajuste o el método de medición.',ok:'Dentro de los límites de control. Esta medición por sí sola no activa la señal.',axis:'Pieza'
+ },
+ en:{
+  language:'Español',kicker:'SPC  /  SIMULATED DATA',heading:'Individuals control chart',
+  intro:'Explore shaft diameters in millimeters. Move the last measurement to see when it signals a possible process change.',
+  low:'Lower limit',center:'Mean',high:'Upper limit',label:'Part 25',reset:'Try the mean',
+  summary:'How the limits are calculated',method:'The first 24 parts form a fixed baseline. We average the 23 absolute differences between consecutive readings and divide by 1.128 to estimate the standard deviation. The limits sit three standard deviations from the mean. This example tests only the last part for a single point beyond either limit. Deciding whether the part conforms requires design specifications.',
+  note:'Educational example · 25 simulated readings',alarm:'Outside the control limits. Investigate changes in tooling, setup or measurement method.',ok:'Within the control limits. This reading alone does not trigger a signal.',axis:'Part'
+ }
+};
+// All internal readings are in micrometers. Only the displayed values use millimeters.
+const get=id=>document.getElementById(id);
+// Synthetic offsets for 24 observations around a nominal diameter of 20 mm.
+const baseline=[4,-8,1,9,13,-7,2,-10,-5,6,12,-3,-9,3,7,-4,10,1,-11,6,-6,-2,-8,-1].map(n=>20000+n);
+const average=values=>values.reduce((s,v)=>s+v,0)/values.length;
+const mean=average(baseline);
+const range=average(baseline.slice(1).map((v,i)=>Math.abs(v-baseline[i])));
+const upper=mean+3*range/1.128,lower=mean-3*range/1.128;
+let lang='es';
+function render(){
+ const t=copy[lang],last=Number(get('slider').value),alert=last<lower||last>upper;
+ const fmt=v=>(v/1000).toLocaleString(lang==='es'?'es-ES':'en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+ for(const [id,v] of Object.entries({lcl:lower,mean:mean,ucl:upper})){
+  const units=document.createElement('span');
+  units.textContent='mm';
+  get(id).replaceChildren(fmt(v)+' ',units);
+ }
+ get('value').textContent=fmt(last)+' mm';
+ const message=alert?t.alarm:t.ok;
+ get('status').textContent=message;
+ get('status').className=alert?'alarm':'';
+ const chart=get('chart'),w=Math.max(300,Math.round(chart.getBoundingClientRect().width)),h=w<500?246:286;
+ chart.setAttribute('viewBox','0 0 '+w+' '+h);
+ const x=i=>57+(w-77)*i/24, y=v=>12+(20098-v)*(h-50)/196;
+ const values=[...baseline,last];
+ let svg='<title id="graphTitle">'+t.heading+'</title><desc id="graphDescription">'+t.label+' · '+fmt(last)+' mm. '+message+'</desc>';
+ for(const v of [lower,mean,upper]){
+  svg+='<path d="M53 '+y(v)+'H'+(w-10)+'" stroke="'+(v===mean?'#178575':'#b65837')+'" stroke-dasharray="'+(v===mean?'none':'5 4')+'"/><text x="0" y="'+(y(v)+4)+'">'+fmt(v)+'</text>';
+ }
+ for(const i of [0,4,9,14,19,24])svg+='<text x="'+x(i)+'" y="'+(h-14)+'" text-anchor="middle">'+(i+1)+'</text>';
+ svg+='<polyline fill="none" stroke="#184e78" stroke-width="2" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ values.forEach((v,i)=>{
+  svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===24?6:3.4)+'" stroke="white" fill="'+(i===24?(alert?'#c74715':'#097a66'):'#184e78')+'"><title>'+t.axis+' '+(i+1)+' · '+fmt(v)+' mm</title></circle>';
+ });
+ chart.innerHTML=svg;
+}
+function translate(){
+ document.documentElement.lang=lang;
+ document.title='SPC · '+copy[lang].heading;
+ for(const [id,value] of Object.entries(copy[lang]))if(get(id))get(id).textContent=value;
+ render();
+}
+get('slider').oninput=render;
+get('reset').onclick=()=>{get('slider').value=Math.round(mean);render()};
+get('language').onclick=()=>{lang=lang==='es'?'en':'es';translate()};
+window.addEventListener('resize',render);
+translate();
+</script>
+</html>
