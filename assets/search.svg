@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 154" width="840" height="154" role="img" aria-labelledby="title">
+  <title id="title">Top 1 · 21/28 (75%) → 25/28 (89%)</title>
+  <rect width="840" height="154" rx="15" fill="#0d1c2a"/>
+  <g font-family="ui-monospace,Consolas,monospace" font-size="28" font-weight="bold">
+    <g fill="#b3c8dc">
+      <text x="21" y="59">Base</text>
+      <text x="818" text-anchor="end" y="59">75%</text>
+      <rect x="128" y="36" width="16" height="25" rx="3"/>
+      <rect x="149" y="36" width="16" height="25" rx="3"/>
+      <rect x="170" y="36" width="16" height="25" rx="3"/>
+      <rect x="191" y="36" width="16" height="25" rx="3"/>
+      <rect x="212" y="36" width="16" height="25" rx="3"/>
+      <rect x="233" y="36" width="16" height="25" rx="3"/>
+      <rect x="254" y="36" width="16" height="25" rx="3"/>
+      <rect x="282" y="36" width="16" height="25" rx="3"/>
+      <rect x="303" y="36" width="16" height="25" rx="3"/>
+      <rect x="324" y="36" width="16" height="25" rx="3"/>
+      <rect x="345" y="36" width="16" height="25" rx="3"/>
+      <rect x="366" y="36" width="16" height="25" rx="3"/>
+      <rect x="387" y="36" width="16" height="25" rx="3"/>
+      <rect x="408" y="36" width="16" height="25" rx="3"/>
+      <rect x="436" y="36" width="16" height="25" rx="3"/>
+      <rect x="457" y="36" width="16" height="25" rx="3"/>
+      <rect x="478" y="36" width="16" height="25" rx="3"/>
+      <rect x="499" y="36" width="16" height="25" rx="3"/>
+      <rect x="520" y="36" width="16" height="25" rx="3"/>
+      <rect x="541" y="36" width="16" height="25" rx="3"/>
+      <rect x="562" y="36" width="16" height="25" rx="3"/>
+      <rect x="590" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="611" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="632" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="653" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="674" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="695" y="36" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="716" y="36" width="16" height="25" rx="3" fill="#304254"/>
+    </g>
+    <g fill="#37decd">
+      <text x="21" y="117">+ BGE</text>
+      <text x="818" text-anchor="end" y="117">89%</text>
+      <rect x="128" y="94" width="16" height="25" rx="3"/>
+      <rect x="149" y="94" width="16" height="25" rx="3"/>
+      <rect x="170" y="94" width="16" height="25" rx="3"/>
+      <rect x="191" y="94" width="16" height="25" rx="3"/>
+      <rect x="212" y="94" width="16" height="25" rx="3"/>
+      <rect x="233" y="94" width="16" height="25" rx="3"/>
+      <rect x="254" y="94" width="16" height="25" rx="3"/>
+      <rect x="282" y="94" width="16" height="25" rx="3"/>
+      <rect x="303" y="94" width="16" height="25" rx="3"/>
+      <rect x="324" y="94" width="16" height="25" rx="3"/>
+      <rect x="345" y="94" width="16" height="25" rx="3"/>
+      <rect x="366" y="94" width="16" height="25" rx="3"/>
+      <rect x="387" y="94" width="16" height="25" rx="3"/>
+      <rect x="408" y="94" width="16" height="25" rx="3"/>
+      <rect x="436" y="94" width="16" height="25" rx="3"/>
+      <rect x="457" y="94" width="16" height="25" rx="3"/>
+      <rect x="478" y="94" width="16" height="25" rx="3"/>
+      <rect x="499" y="94" width="16" height="25" rx="3"/>
+      <rect x="520" y="94" width="16" height="25" rx="3"/>
+      <rect x="541" y="94" width="16" height="25" rx="3"/>
+      <rect x="562" y="94" width="16" height="25" rx="3"/>
+      <rect x="590" y="94" width="16" height="25" rx="3"/>
+      <rect x="611" y="94" width="16" height="25" rx="3"/>
+      <rect x="632" y="94" width="16" height="25" rx="3"/>
+      <rect x="653" y="94" width="16" height="25" rx="3"/>
+      <rect x="674" y="94" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="695" y="94" width="16" height="25" rx="3" fill="#304254"/>
+      <rect x="716" y="94" width="16" height="25" rx="3" fill="#304254"/>
+    </g>
+  </g>
+</svg>
