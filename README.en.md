@@ -4,6 +4,10 @@
 
 I'm a **mechatronics engineer and the founder of PDCAhub**. I've spent over 15 years working in quality and industrial automation. Today I build tools for root cause analysis, computer vision and local AI.
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-007C72?style=flat&logo=fastapi&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-1769BC?style=flat&logo=docker&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-27384C?style=flat&logo=linux&logoColor=white)<br>
+![Local AI](https://img.shields.io/badge/Local_AI-253347?style=flat&logo=ollama&logoColor=white) ![Computer Vision](https://img.shields.io/badge/Computer_Vision-3851AD?style=flat&logo=opencv&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-6044AD?style=flat&logo=modelcontextprotocol&logoColor=white)<br>
+![Industrial Automation](https://img.shields.io/badge/Industrial_Automation-086960?style=flat&logo=nodered&logoColor=white) ![Godot](https://img.shields.io/badge/Godot-396881?style=flat&logo=godotengine&logoColor=white) ![Blender](https://img.shields.io/badge/Blender-B54D07?style=flat&logo=blender&logoColor=white)
+
 ## Automotive quality
 
 When a defective part gets through inspection, I start with three questions. **What caused the defect? Why did inspection miss it? What needs to change in the system to keep it from happening again?**
@@ -13,6 +17,14 @@ When a defective part gets through inspection, I start with three questions. **W
 - **AI-assisted audits.** I use MCP to give agents access to ISO 9001 and IATF 16949 criteria in six languages. AI suggests actions and the auditor decides whether the evidence supports closing a finding.
 
 My PDCAhub products include a [Cp/Cpk process capability calculator](https://www.pdcahub.com/products/calc-cpk.html) and an [8D report generator](https://www.pdcahub.com/products/gen-8d.html).
+
+## Industrial skills
+
+| Area | Application on the shop floor |
+|---|---|
+| Process quality | I use control charts to analyze variation and Cp and Cpk to assess process capability. |
+| Auditing | I audit processes using VDA 6.3 and follow up on ISO 9001 and IATF 16949 findings. |
+| Automation | I integrate sensors, computer vision and dashboards to detect changes on the production line. |
 
 ## How I evaluate local AI
 
@@ -28,6 +40,10 @@ I chose BGE because it matched Qwen's first-place hit rate and added less time p
 - **Design for manufacturing.** I turn skate ramp dimensions into parts lists and cutting plans in SVG, PDF and DXF.
 - **Simulation in Godot 4.** I'm building a skateboarding game and tuning how the rider and board respond to controller input throughout each trick.
 
----
-
 I build with Python, FastAPI, JavaScript and PostgreSQL. I use Docker on Linux, Ollama for local models and Playwright for browser testing.
+
+## GitHub activity
+
+[![Weekly GitHub contributions and active days over the last 12 weeks, including the current week](assets/activity-en.svg)](https://github.com/ingibanezcarrasco?tab=overview)
+
+[View achievements](https://github.com/ingibanezcarrasco?tab=achievements) · [Weekly updates](https://github.com/ingibanezcarrasco/ingibanezcarrasco/actions/workflows/activity.yml)
